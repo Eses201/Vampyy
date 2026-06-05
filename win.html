@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>You Win!</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #050209;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100dvh;
+  overflow: hidden;
+  font-family: 'Georgia', serif;
+}
+
+/* 🌌 حاوية الشاشة الكاملة المعتمدة على أبعاد الصورة الظاهرية */
+.screen {
+  position: relative;
+  width: 100vw;
+  height: 100dvh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* 🖼️ الخلفية الجديدة المرآة */
+.bg-image {
+  max-width: 100%;
+  max-height: 100dvh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  display: block;
+}
+
+/* 🦇 الـ GIF داخل المرآة (تم ضبط مكانه بالمليميتر ليكون بمنتصف المرآة تماماً) */
+.bat-gif {
+  position: absolute;
+  top: 67.2%; /* يضعه عمودياً في منتصف إطار المرآة */
+  left: 50%;
+  transform: translate(-50%, -50%);
+  
+  /* مقاسات الـ GIF لتملأ تجويف المرآة الداخلي */
+  width: 25.5dvh; 
+  height: 25.5dvh;
+  max-width: 44vw;
+  max-height: 44vw;
+  
+  object-fit: cover;
+  border-radius: 50%; /* دائري مئة بالمئة */
+  z-index: 2;
+  
+  /* تأثير دمج الـ GIF مع غموض المرآة */
+  mix-blend-mode: lighten; /* يدمج الألوان مع الخلفية بشكل احترافي */
+  opacity: 0.85;
+  filter: drop-shadow(0 0 15px rgba(135, 7, 255, 0.6));
+  
+  animation: mirrorGlow 3s ease-in-out infinite alternate;
+}
+
+/* 🖤 صندوق التهنئة العائم فوق التصميم (تم تكييفه ليكون بالمرتفع فوق المرآة) */
+.win-box {
+  position: absolute;
+  top: 28%; /* يرفعه للأعلى فوق المرآة لكي لا يغطي الـ GIF */
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 3; 
+  text-align: center;
+  padding: 20px;
+  width: 85%;
+  max-width: 380px;
+  
+  /* تأثير الزجاج الشفاف السينمائي */
+  background: rgba(15, 6, 25, 0.65); 
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(168, 85, 247, 0.2);
+  border-radius: 20px;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.7);
+  
+  animation: entrance 1s ease-out forwards;
+}
+
+/* عنوان الفوز */
+h1 {
+  color: #e2d5f0;
+  font-size: 1.8rem;
+  margin: 0 0 5px 0;
+  font-style: italic;
+  font-weight: 400;
+  text-shadow: 0 0 10px rgba(168, 85, 247, 0.7);
+}
+
+.sub-title {
+  color: #b06fff;
+  font-size: 0.8rem;
+  margin: 0 0 15px 0;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  font-weight: bold;
+}
+
+/* العبارة التوجيهية */
+.instruction {
+  color: #c2b8cc;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  margin: 0 0 10px 0;
+  font-family: sans-serif;
+}
+
+.secret-word {
+  color: #f3ebff;
+  font-size: 1.2rem;
+  font-weight: bold;
+  letter-spacing: 4px;
+  display: inline-block;
+  padding: 3px 15px;
+  border-bottom: 2px dashed rgba(168, 85, 247, 0.5);
+}
+
+/* 🎭 التأثيرات الحركية */
+@keyframes entrance {
+  from { opacity: 0; transform: translate(-50%, -40%); }
+  to { opacity: 1; transform: translate(-50%, -50%); }
+}
+
+@keyframes mirrorGlow {
+  0% { filter: drop-shadow(0 0 10px rgba(135, 7, 255, 0.4)) brightness(0.9); }
+  100% { filter: drop-shadow(0 0 25px rgba(168, 85, 247, 0.8)) brightness(1.1); }
+}
+
+/* ميديا كويري لضبط الأبعاد بدقة على شاشات الكمبيوتر العريضة (Desktop) */
+@media (min-width: 768px) {
+  .bat-gif {
+    width: 25.5dvh;
+    height: 25.5dvh;
+    top: 67.2%;
+  }
+  .win-box {
+    top: 25%;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="screen">
+
+  <!-- 🖼️ صورة الخلفية الجديدة المعتمدة على المحاذاة التلقائية -->
+  <img src="your-image.jpg" class="bg-image" alt="Mirror Background">
+
+  <!-- 🦇 الـ GIF يتحرك الآن داخل المرآة السحرية تماماً -->
+  <img src="bat.gif" class="bat-gif" alt="Dancing Bat">
+
+  <!-- 🖤 صندوق التهنئة المرتفع فوق المرآة -->
+  <!-- 🖤 صندوق التهنئة المرتفع فوق المرآة -->
+  <div class="win-box">
+    <h1>The Mirror Awakens...</h1>
+    <p class="sub-title">DESTINY AWAITS</p>
+    <p class="instruction">
+      The shadows whisper your victory. You have proven yourself worthy of the ancient bloodline. 🦇<br>
+      Look into the box, and claim what is yours. 🗝️
+    </p>
+    <!-- 🔒 الكلمة المفتاحية لفتح قفل الأحرف في الصندوق الفعلي -->
+    <div class="secret-word"></div>
+  </div>
+
+
+</body>
+</html>
